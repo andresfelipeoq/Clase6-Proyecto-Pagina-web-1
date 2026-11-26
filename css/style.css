@@ -1,0 +1,108 @@
+/* ===== 1. Variables (colores y fuentes) ===== */
+:root {
+  --fondo: #f4f7f4;
+  --tarjeta: #ffffff;
+  --texto: #1b2b26;
+  --suave: #5b6b65;
+  --verde: #16342b;
+  --cereza: #c8283c;
+  --borde: #d9e2dc;
+  --radio: 14px;
+  --titulos: "Bricolage Grotesque", system-ui, sans-serif;
+  --cuerpo: "DM Sans", system-ui, sans-serif;
+}
+/* Tema oscuro: se activa con la clase .oscuro en <body> */
+body.oscuro {
+  --fondo: #0f1a17;
+  --tarjeta: #17262f;
+  --texto: #eaf1ed;
+  --suave: #9db0a8;
+  --verde: #7fd1b0;
+  --borde: #26403a;
+}
+
+/* ===== 2. Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-family: var(--cuerpo); background: var(--fondo); color: var(--texto); line-height: 1.6; }
+h1, h2, h3, .logo { font-family: var(--titulos); line-height: 1.15; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--cereza); outline-offset: 2px; }
+
+/* ===== 3. Cabecera y navegación ===== */
+.header { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between;
+  align-items: center; padding: 14px 6vw; background: var(--fondo); border-bottom: 1px solid var(--borde); }
+.logo { font-size: 1.6rem; font-weight: 800; color: var(--verde); }
+.logo span { color: var(--cereza); }
+.nav { display: flex; align-items: center; gap: 24px; }
+.nav a:hover { color: var(--cereza); }
+.menu-btn, .icon-btn { background: none; border: 0; font-size: 1.3rem; cursor: pointer; color: var(--texto); }
+.menu-btn { display: none; }
+.carrito { background: var(--verde); color: var(--fondo); padding: 4px 12px; border-radius: 99px; font-size: .9rem; }
+
+/* ===== 4. Hero ===== */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
+  padding: 90px 6vw; min-height: 80vh; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 800; color: var(--verde); }
+.hero p { margin: 20px 0 28px; max-width: 45ch; color: var(--suave); font-size: 1.1rem; }
+.btn { display: inline-block; background: var(--cereza); color: #fff; border: 0; padding: 12px 26px;
+  border-radius: 99px; font: 700 1rem var(--cuerpo); cursor: pointer; transition: transform .2s; }
+.btn:hover { transform: translateY(-2px); }
+
+/* Taza hecha solo con CSS */
+.taza { position: relative; width: 220px; height: 170px; margin: 40px auto 0; background: var(--verde);
+  border-radius: 0 0 110px 110px; }
+.taza::after { content: ""; position: absolute; right: -50px; top: 25px; width: 70px; height: 80px;
+  border: 14px solid var(--verde); border-radius: 0 50px 50px 0; }
+.cafe-liquido { position: absolute; top: 0; left: 0; right: 0; height: 28px; background: #4a2c1d;
+  border-radius: 50%; }
+.vapor { position: absolute; top: -60px; width: 10px; height: 50px; background: var(--borde);
+  border-radius: 99px; opacity: 0; animation: subir 3s infinite; }
+.vapor:nth-child(1) { left: 70px; }
+.vapor:nth-child(2) { left: 105px; animation-delay: 1s; }
+.vapor:nth-child(3) { left: 140px; animation-delay: 2s; }
+@keyframes subir { 0% { opacity: 0; transform: translateY(20px); } 50% { opacity: .8; }
+  100% { opacity: 0; transform: translateY(-20px); } }
+
+/* ===== 5. Secciones y productos ===== */
+.seccion { padding: 70px 6vw; max-width: 1200px; margin: 0 auto; }
+.seccion h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 24px; color: var(--verde); }
+.filtros { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+.filtro { background: none; border: 1px solid var(--borde); color: var(--texto); padding: 8px 18px;
+  border-radius: 99px; cursor: pointer; font: 500 .95rem var(--cuerpo); }
+.filtro.activo { background: var(--verde); color: var(--fondo); border-color: var(--verde); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
+.card { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.card .emoji { font-size: 2.4rem; }
+.card .precio { font-weight: 700; font-size: 1.2rem; }
+.card p { color: var(--suave); font-size: .95rem; flex: 1; }
+.card .btn { padding: 9px 18px; font-size: .9rem; }
+
+/* ===== 6. Proceso ===== */
+.pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; list-style: none; }
+.pasos li { border-left: 4px solid var(--cereza); padding-left: 16px; }
+.pasos p { color: var(--suave); }
+
+/* ===== 7. Formulario ===== */
+.form { display: flex; flex-direction: column; gap: 6px; max-width: 520px; }
+.form label { font-weight: 700; margin-top: 10px; }
+.form input, .form textarea { padding: 12px; border: 1px solid var(--borde); border-radius: 10px;
+  background: var(--tarjeta); color: var(--texto); font: inherit; }
+.form .invalido { border-color: var(--cereza); }
+.error { color: var(--cereza); min-height: 1.2em; }
+.ok { color: var(--verde); font-weight: 700; margin-top: 10px; }
+.form .btn { align-self: flex-start; margin-top: 14px; }
+
+/* ===== 8. Pie de página ===== */
+.footer { text-align: center; padding: 30px; border-top: 1px solid var(--borde); color: var(--suave); }
+
+/* ===== 9. Responsive (móvil) ===== */
+@media (max-width: 760px) {
+  .menu-btn { display: block; }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column;
+    padding: 20px; background: var(--fondo); border-bottom: 1px solid var(--borde); }
+  .nav.abierto { display: flex; }
+  .hero { grid-template-columns: 1fr; padding-top: 50px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto; } }

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cenizo Café: café de especialidad tostado en pequeños lotes.">
+  <title>Cenizo Café | Tostado en pequeños lotes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="#inicio" class="logo">Cenizo<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#cafes">Cafés</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto">Contacto</a>
+      <button class="icon-btn" id="temaBtn" aria-label="Cambiar tema">🌙</button>
+      <span class="carrito" title="Productos en el carrito">🛒 <b id="contador">0</b></span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <h1>Café que sabe a su origen.</h1>
+        <p>Tostamos en lotes de 5 kg con granos de fincas pequeñas. Llega fresco a tu casa cada semana.</p>
+        <a href="#cafes" class="btn">Ver los cafés</a>
+      </div>
+      <div class="taza" aria-hidden="true">
+        <div class="vapor"></div><div class="vapor"></div><div class="vapor"></div>
+        <div class="cafe-liquido"></div>
+      </div>
+    </section>
+
+    <section class="seccion" id="cafes">
+      <h2>Nuestros cafés</h2>
+      <div class="filtros" id="filtros">
+        <button class="filtro activo" data-filtro="todos">Todos</button>
+        <button class="filtro" data-filtro="suave">Suaves</button>
+        <button class="filtro" data-filtro="intenso">Intensos</button>
+      </div>
+      <div class="grid" id="productos"></div>
+    </section>
+
+    <section class="seccion proceso" id="proceso">
+      <h2>De la finca a tu taza</h2>
+      <ol class="pasos">
+        <li><h3>Cosecha</h3><p>Recolectamos solo los granos maduros, uno por uno.</p></li>
+        <li><h3>Beneficio</h3><p>Lavamos y secamos al sol durante 12 días.</p></li>
+        <li><h3>Tostado</h3><p>Tostamos cada lote según su perfil de sabor.</p></li>
+        <li><h3>Envío</h3><p>Empacamos y enviamos en las 48 horas siguientes.</p></li>
+      </ol>
+    </section>
+
+    <section class="seccion" id="contacto">
+      <h2>Escríbenos</h2>
+      <form id="formulario" class="form" novalidate>
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" placeholder="Tu nombre">
+        <small class="error" id="errNombre"></small>
+
+        <label for="correo">Correo</label>
+        <input type="email" id="correo" placeholder="tucorreo@ejemplo.com">
+        <small class="error" id="errCorreo"></small>
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" rows="4" placeholder="¿En qué te ayudamos?"></textarea>
+        <small class="error" id="errMensaje"></small>
+
+        <button type="submit" class="btn">Enviar mensaje</button>
+        <p class="ok" id="exito" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="anio"></span> Cenizo Café. Proyecto de práctica de desarrollo web.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
