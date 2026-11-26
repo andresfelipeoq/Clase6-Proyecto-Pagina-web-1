@@ -2,7 +2,7 @@
 
 Página web de ejemplo para la práctica de **desarrollo web**: HTML, CSS y JavaScript puros, sin librerías ni frameworks.
 
-🔗 **Ver en línea:** `https://TU-USUARIO.github.io/NOMBRE-DEL-REPOSITORIO/`
+🔗 **Ver en línea:** https://andresfelipeoq.github.io/Clase6-Proyecto-Pagina-web-1/
 
 ## Qué incluye
 
